@@ -113,8 +113,8 @@ if __name__ == "__main__":
 
     if ready:
         console.rule("[bold green]Index Ready -- Vector Search Active[/]")
-        console.print("  Next -> [bold]streamlit run app.py[/]")
+        console.print("  Next -> [bold]python app.py[/]")
     else:
         console.print("[yellow]Index may still be initializing in Atlas.[/]")
         console.print("  Check: [link]https://cloud.mongodb.com[/link] -> Atlas Search -> Indexes")
-        console.print("  Once READY, run: [bold]streamlit run app.py[/]")
+        console.print("  Once READY, run: [bold]python app.py[/]")

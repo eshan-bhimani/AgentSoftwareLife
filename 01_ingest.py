@@ -141,8 +141,8 @@ def fetch_all_cycles(catalog: dict[str, dict]) -> list[dict]:
                 for cycle_data in res.json():
                     cycle           = str(cycle_data.get("cycle", "unknown"))
                     eol_q, eol_d    = parse_date(cycle_data.get("eol", False))
-                    sup_q, _        = parse_date(cycle_data.get("support", False))
-                    ext_q, _        = parse_date(cycle_data.get("extendedSupport", False))
+                    sup_q, sup_d    = parse_date(cycle_data.get("support", False))
+                    ext_q, ext_d    = parse_date(cycle_data.get("extendedSupport", False))
                     disc_q, _       = parse_date(cycle_data.get("discontinued", False))
 
                     # Collect any product-specific custom fields not in standard schema
@@ -172,7 +172,9 @@ def fetch_all_cycles(catalog: dict[str, dict]) -> list[dict]:
                         "eol":                 eol_q,
                         "eol_display":         eol_d,
                         "support":             sup_q,
+                        "support_display":     sup_d,
                         "extended_support":    ext_q,    # Ubuntu Pro, RHEL paid, etc.
+                        "extended_support_display": ext_d,
                         "discontinued":        disc_q,   # hardware devices
                         # -- Latest version info --------------------------
                         "latest":              str(cycle_data.get("latest", "")),

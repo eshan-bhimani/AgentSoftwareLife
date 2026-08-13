@@ -102,6 +102,7 @@ def search_eol_data(query: str, product_name: Optional[str] = None) -> str:
                     "cycle":             1,
                     "codename":          1,
                     "eol_display":       1,
+                    "support":           1,
                     "extended_support":  1,
                     "latest":            1,
                     "latest_release_date": 1,
@@ -127,13 +128,14 @@ def search_eol_data(query: str, product_name: Optional[str] = None) -> str:
             label     = doc.get("product_label") or doc.get("product_name", "")
             codename  = f" ({doc['codename']})" if doc.get("codename") else ""
             lts_badge = " [LTS]" if doc.get("lts") else ""
-            ext       = f"\n   Extended/paid support: {doc['extended_support']}" if doc.get("extended_support") else ""
+            support   = f"\n   Standard support ends: {doc['support']}" if doc.get("support") else ""
+            ext       = f"\n   Extended/paid support ends: {doc['extended_support']} (final EOL)" if doc.get("extended_support") else ""
             latest    = f"\n   Latest version: {doc['latest']} (updated {doc.get('latest_release_date', '?')})" if doc.get("latest") else ""
             link      = f"\n   Release notes: {doc['link']}" if doc.get("link") else ""
             lines.append(
                 f"{i}. [{label} v{doc['cycle']}{codename}{lts_badge}]\n"
                 f"   {doc['content']}"
-                f"{ext}{latest}{link}"
+                f"{support}{ext}{latest}{link}"
             )
         return "\n\n".join(lines)
 
@@ -478,8 +480,10 @@ def scan_local_stack() -> str:
                 not_found.append(f"{item['package']} {item['version']}")
                 continue
 
-            eol_str     = doc.get("eol")
-            eol_display = doc.get("eol_display", "unknown")
+            # The extended-support deadline is the final EOL whenever it is
+            # available; otherwise use the vendor's published EOL date.
+            eol_str     = doc.get("extended_support") or doc.get("eol")
+            eol_display = doc.get("extended_support") or doc.get("eol_display", "unknown")
             label       = doc.get("product_label") or item["eol_product"]
             lts         = doc.get("lts", False)
             ext         = doc.get("extended_support")

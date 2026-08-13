@@ -72,6 +72,10 @@ def load_local_cache() -> list[dict]:
     today = datetime.now(UTC).strftime("%Y-%m-%d")
     for d in documents:
         d["ingestion_date"] = today
+        # Older cache files may predate explicit display values. Preserve a
+        # human-readable value so the frontend can show every support phase.
+        d.setdefault("support_display", d.get("support") or "Not recorded")
+        d.setdefault("extended_support_display", d.get("extended_support") or "Not recorded")
 
     return documents
 
@@ -163,4 +167,4 @@ if __name__ == "__main__":
     console.rule("[bold green]Ingestion Complete[/]")
     console.print(f"  Total records in MongoDB: [bold]{total:,}[/]")
     console.print("\n  Next -> [bold]python 02_setup_index.py[/]  (if index not yet created)")
-    console.print("  Or    -> [bold]streamlit run app.py[/]      (if index already active)")
+    console.print("  Or    -> [bold]python app.py[/]             (if index already active)")

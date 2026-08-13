@@ -159,7 +159,7 @@ console.print(table)
 failed = sum(1 for s, _, _ in results if "x" in s)
 if failed == 0:
     console.print("\n[bold green]All checks passed -- ready for the demo![/]")
-    console.print("Run: [bold]streamlit run app.py[/]")
+    console.print("Run: [bold]python app.py[/]")
 else:
     console.print(f"\n[bold red]{failed} check(s) failed. Fix above before the hackathon.[/]")
     sys.exit(1)
